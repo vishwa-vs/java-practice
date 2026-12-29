@@ -1,0 +1,32 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int arr[] = {4,1,2,3,1};
+        Arrays.sort(arr);
+        int sz = arr.length;
+        boolean found = false;
+        int target = 8;
+        int left = 0;
+        int right = sz-1;
+        for (int i = 0; i<sz; i++)
+        {
+            int val = arr[left]+arr[right];
+            if (val == target)
+            {
+                found = true;
+                System.out.println(left+" : "+right);
+                System.out.println("Yes");
+                break;
+            }
+
+            if (val<target)
+                left++;
+            else 
+                right--;
+        }
+        if (!found)
+        {
+             System.out.println("No");
+        }
+    }
+}
